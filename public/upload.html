@@ -1,0 +1,175 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Upload Video</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+body{
+    background:#0f0f0f;
+    color:white;
+    font-family:Arial;
+}
+
+.upload-box{
+
+    width:600px;
+    margin:40px auto;
+
+    background:#202020;
+
+    padding:30px;
+
+    border-radius:12px;
+
+}
+
+input,
+textarea,
+select{
+
+    width:100%;
+
+    padding:12px;
+
+    margin:12px 0;
+
+    border:none;
+
+    border-radius:8px;
+
+    font-size:16px;
+
+}
+
+textarea{
+
+    height:120px;
+
+    resize:none;
+
+}
+
+button{
+
+    width:100%;
+
+    padding:15px;
+
+    background:red;
+
+    color:white;
+
+    border:none;
+
+    border-radius:8px;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+}
+
+button:hover{
+
+    background:#cc0000;
+
+}
+
+#message{
+
+    margin-top:20px;
+
+    text-align:center;
+
+    color:lime;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="upload-box">
+
+<h1>Upload Video</h1>
+
+<form id="uploadForm" enctype="multipart/form-data">
+
+<input
+type="text"
+id="title"
+name="title"
+placeholder="Video Title"
+required>
+
+<input
+type="text"
+id="channel"
+name="channel"
+placeholder="Channel Name"
+required>
+
+<select
+id="category"
+name="category">
+
+<option>Education</option>
+<option>Gaming</option>
+<option>Music</option>
+<option>Technology</option>
+<option>News</option>
+<option>Movies</option>
+<option>Entertainment</option>
+
+
+</select>
+
+<label>Thumbnail</label>
+
+<input
+type="file"
+id="thumbnail"
+name="thumbnail"
+accept="image/*"
+required>
+
+<label>Video</label>
+
+<input
+type="file"
+id="video"
+name="video"
+accept="video/mp4"
+required>
+
+<textarea
+id="description"
+name="description"
+placeholder="Video Description"
+required></textarea>
+
+<button type="submit">
+
+Upload Video
+
+</button>
+
+</form>
+
+<div id="message"></div>
+
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/upload.js"></script>
+
+</body>
+</html>

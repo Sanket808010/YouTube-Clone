@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Analytics Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#0f0f0f;
+color:white;
+}
+
+header{
+
+background:#202020;
+padding:20px;
+font-size:30px;
+font-weight:bold;
+text-align:center;
+
+}
+
+.container{
+
+width:92%;
+margin:40px auto;
+
+}
+
+.cards{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+
+}
+
+.card{
+
+background:#202020;
+padding:30px;
+border-radius:15px;
+text-align:center;
+transition:.3s;
+
+}
+
+.card:hover{
+
+transform:translateY(-8px);
+
+}
+
+.card h1{
+
+font-size:45px;
+color:#ff0000;
+margin-bottom:10px;
+
+}
+
+.card p{
+
+font-size:20px;
+color:#ccc;
+
+}
+
+.table{
+
+margin-top:40px;
+background:#202020;
+padding:20px;
+border-radius:15px;
+
+}
+
+table{
+
+width:100%;
+border-collapse:collapse;
+
+}
+
+th,td{
+
+padding:15px;
+text-align:left;
+border-bottom:1px solid #444;
+
+}
+
+th{
+
+background:#303030;
+
+}
+
+tr:hover{
+
+background:#2a2a2a;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+📊 YouTube Studio Analytics
+
+</header>
+
+<div class="container">
+
+<div class="cards">
+
+<div class="card">
+
+<h1 id="totalVideos">0</h1>
+
+<p>Total Videos</p>
+
+</div>
+
+<div class="card">
+
+<h1 id="totalViews">0</h1>
+
+<p>Total Views</p>
+
+</div>
+
+<div class="card">
+
+<h1 id="totalLikes">0</h1>
+
+<p>Total Likes</p>
+
+</div>
+
+<div class="card">
+
+<h1 id="avgViews">0</h1>
+
+<p>Average Views</p>
+
+</div>
+
+</div>
+
+<div class="table">
+
+<h2>Your Uploaded Videos</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Title</th>
+
+<th>Views</th>
+
+<th>Likes</th>
+
+<th>Category</th>
+
+</tr>
+
+</thead>
+
+<tbody id="videoTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<script src="js/analytics.js"></script>
+
+</body>
+
+</html>

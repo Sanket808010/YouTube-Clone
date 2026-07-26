@@ -1,0 +1,429 @@
+ <!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>YouTube Studio</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#0f0f0f;
+color:white;
+}
+
+header{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:20px 40px;
+
+background:#202020;
+
+box-shadow:0 2px 8px rgba(0,0,0,.4);
+
+}
+
+header h1{
+
+color:#ff0000;
+
+}
+
+header button{
+
+padding:10px 20px;
+
+background:#ff0000;
+
+color:white;
+
+border:none;
+
+border-radius:6px;
+
+cursor:pointer;
+
+}
+
+.container{
+
+width:95%;
+margin:auto;
+padding:30px 0;
+
+}
+
+.dashboard{
+
+display:grid;
+
+grid-template-columns:repeat(3,1fr);
+
+gap:20px;
+
+margin-bottom:30px;
+
+}
+
+.card{
+
+background:#202020;
+
+padding:25px;
+
+border-radius:12px;
+
+text-align:center;
+
+}
+
+.card h2{
+
+font-size:35px;
+
+margin-top:10px;
+
+color:#ff0000;
+
+}
+
+.controls{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-bottom:25px;
+
+flex-wrap:wrap;
+
+gap:15px;
+
+}
+
+.controls input{
+
+width:350px;
+
+padding:12px;
+
+border:none;
+
+border-radius:8px;
+
+font-size:16px;
+
+}
+
+.controls button{
+
+padding:12px 20px;
+
+background:#ff0000;
+
+color:white;
+
+border:none;
+
+border-radius:8px;
+
+cursor:pointer;
+
+}
+
+#loader{
+
+display:none;
+
+justify-content:center;
+
+align-items:center;
+
+font-size:22px;
+
+margin:20px;
+
+}
+
+#toast{
+
+position:fixed;
+
+bottom:30px;
+
+right:30px;
+
+background:#16a34a;
+
+padding:15px 25px;
+
+border-radius:8px;
+
+opacity:0;
+
+transition:.4s;
+
+}
+
+#myVideos{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fill,minmax(330px,1fr));
+
+gap:25px;
+
+}
+
+.studio-card{
+
+background:#202020;
+
+border-radius:12px;
+
+overflow:hidden;
+
+}
+
+.studio-thumbnail{
+
+width:100%;
+
+height:190px;
+
+object-fit:cover;
+
+}
+
+.studio-info{
+
+padding:15px;
+
+}
+
+.studio-info h3{
+
+margin-bottom:8px;
+
+}
+
+.studio-info p{
+
+margin:6px 0;
+
+color:#ccc;
+
+}
+
+.studio-buttons{
+
+display:flex;
+
+gap:10px;
+
+margin-top:15px;
+
+}
+
+.edit-btn{
+
+flex:1;
+
+background:#2563eb;
+
+color:white;
+
+border:none;
+
+padding:10px;
+
+border-radius:6px;
+
+cursor:pointer;
+
+}
+
+.delete-btn{
+
+flex:1;
+
+background:#dc2626;
+
+color:white;
+
+border:none;
+
+padding:10px;
+
+border-radius:6px;
+
+cursor:pointer;
+
+}
+
+.profile{
+
+margin-bottom:25px;
+
+background:#202020;
+
+padding:20px;
+
+border-radius:10px;
+
+}
+
+.profile h3{
+
+margin-bottom:8px;
+
+}
+
+@media(max-width:900px){
+
+.dashboard{
+
+grid-template-columns:1fr;
+
+}
+
+.controls{
+
+flex-direction:column;
+
+align-items:stretch;
+
+}
+
+.controls input{
+
+width:100%;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>YouTube Studio</h1>
+
+<button id="logoutBtn">
+Logout
+</button>
+
+</header>
+
+<div class="container">
+
+<div class="profile">
+
+<h3 id="profileName">
+User Name
+</h3>
+
+<p id="profileEmail">
+Email
+</p>
+
+</div>
+
+<div class="dashboard">
+
+<div class="card">
+
+<h4>Total Videos</h4>
+
+<h2 id="totalVideos">0</h2>
+
+</div>
+
+<div class="card">
+
+<h4>Total Views</h4>
+
+<h2 id="totalViews">0</h2>
+
+</div>
+
+<div class="card">
+
+<h4>Total Likes</h4>
+
+<h2 id="totalLikes">0</h2>
+
+</div>
+
+</div>
+
+<div class="controls">
+
+<input
+
+type="text"
+
+id="searchVideo"
+
+placeholder="Search uploaded videos..."
+
+>
+
+<div>
+
+<button id="refreshBtn">
+
+Refresh
+
+</button>
+
+</div>
+
+</div>
+
+<div id="loader">
+
+Loading...
+
+</div>
+
+<div id="myVideos">
+
+</div>
+
+</div>
+
+<div id="toast">
+
+Success
+
+</div>
+
+<script src="js/auth.js"></script>
+
+<script src="js/studio.js"></script>
+
+</body>
+
+</html>

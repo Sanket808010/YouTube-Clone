@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Edit Video</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#0f0f0f;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+}
+
+.container{
+
+width:500px;
+
+background:#202020;
+
+padding:30px;
+
+border-radius:12px;
+
+box-shadow:0 0 20px rgba(0,0,0,.5);
+
+}
+
+h1{
+
+text-align:center;
+
+margin-bottom:25px;
+
+color:#ff0000;
+
+}
+
+input,
+textarea,
+select{
+
+width:100%;
+
+padding:14px;
+
+margin-bottom:18px;
+
+background:#303030;
+
+color:white;
+
+border:none;
+
+border-radius:8px;
+
+font-size:16px;
+
+}
+
+textarea{
+
+height:120px;
+
+resize:none;
+
+}
+
+button{
+
+width:100%;
+
+padding:15px;
+
+background:#ff0000;
+
+color:white;
+
+font-size:18px;
+
+border:none;
+
+border-radius:8px;
+
+cursor:pointer;
+
+}
+
+button:hover{
+
+background:#cc0000;
+
+}
+
+#message{
+
+margin-top:20px;
+
+text-align:center;
+
+font-size:18px;
+
+color:lime;
+
+}
+
+.back{
+
+margin-top:20px;
+
+text-align:center;
+
+}
+
+.back a{
+
+color:#3ea6ff;
+
+text-decoration:none;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Edit Video</h1>
+
+<form id="editForm">
+
+<input
+type="text"
+id="title"
+placeholder="Video Title"
+required>
+
+<textarea
+id="description"
+placeholder="Description"
+required></textarea>
+
+<select id="category">
+
+<option value="Education">Education</option>
+<option value="Gaming">Gaming</option>
+<option value="Music">Music</option>
+<option value="Technology">Technology</option>
+<option value="Entertainment">Entertainment</option>
+<option value="Sports">Sports</option>
+
+</select>
+
+<button type="submit">
+
+Update Video
+
+</button>
+
+</form>
+
+<div id="message"></div>
+
+<div class="back">
+
+<a href="studio.html">
+
+⬅ Back to Studio
+
+</a>
+
+</div>
+
+</div>
+
+<script src="js/edit-video.js"></script>
+
+</body>
+
+</html>

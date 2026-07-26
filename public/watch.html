@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Watch Video | YouTube Clone</title>
+
+<link rel="stylesheet" href="watch.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+background:#0f0f0f;
+color:#ffffff;
+overflow-x:hidden;
+}
+
+/* ===========================
+   NAVBAR
+=========================== */
+
+header{
+
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:65px;
+
+background:#202020;
+
+display:flex;
+align-items:center;
+justify-content:space-between;
+
+padding:0 20px;
+
+z-index:1000;
+
+box-shadow:0 2px 10px rgba(0,0,0,.4);
+
+}
+
+.logo{
+
+display:flex;
+align-items:center;
+gap:10px;
+
+font-size:24px;
+font-weight:bold;
+
+color:#ff0000;
+
+cursor:pointer;
+
+}
+
+.logo img{
+
+width:40px;
+
+}
+
+.search-box{
+
+width:45%;
+
+display:flex;
+
+}
+
+.search-box input{
+
+flex:1;
+
+padding:12px;
+
+background:#121212;
+
+border:1px solid #444;
+
+color:white;
+
+outline:none;
+
+border-radius:30px 0 0 30px;
+
+}
+
+.search-box button{
+
+width:70px;
+
+border:none;
+
+background:#303030;
+
+color:white;
+
+cursor:pointer;
+
+border-radius:0 30px 30px 0;
+
+}
+
+.nav-right{
+
+display:flex;
+gap:10px;
+
+}
+
+.nav-right button{
+
+padding:10px 18px;
+
+border:none;
+
+background:#ff0000;
+
+color:white;
+
+cursor:pointer;
+
+border-radius:8px;
+
+font-size:15px;
+
+transition:.3s;
+
+}
+
+.nav-right button:hover{
+
+background:#cc0000;
+
+}
+
+/* ===========================
+   MAIN
+=========================== */
+
+.main{
+
+margin-top:90px;
+
+display:flex;
+
+gap:25px;
+
+padding:20px;
+
+}
+
+.left{
+
+flex:3;
+
+}
+
+.right{
+
+flex:1;
+
+}
+
+/* ===========================
+   VIDEO
+=========================== */
+
+.player{
+
+width:100%;
+
+background:black;
+
+border-radius:15px;
+
+overflow:hidden;
+
+}
+
+.player video{
+
+width:100%;
+
+height:600px;
+
+background:black;
+
+outline:none;
+
+}
+
+.player iframe{
+
+width:100%;
+
+height:600px;
+
+border:none;
+
+}
+
+/* ===========================
+   TITLE
+=========================== */
+
+.video-title{
+
+font-size:28px;
+
+font-weight:bold;
+
+margin-top:20px;
+
+line-height:1.4;
+
+}
+
+/* ===========================
+   STATS
+=========================== */
+
+.video-stats{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-top:18px;
+
+padding-bottom:20px;
+
+border-bottom:1px solid #333;
+
+}
+
+.stats-left{
+
+color:#aaaaaa;
+
+font-size:15px;
+
+}
+
+.stats-right{
+
+display:flex;
+
+gap:12px;
+
+}
+
+.action-btn{
+
+padding:10px 20px;
+
+background:#272727;
+
+border:none;
+
+color:white;
+
+border-radius:30px;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.action-btn:hover{
+
+background:#3b3b3b;
+
+}
+
+.like-btn{
+
+background:#ff0000;
+
+}
+
+.like-btn:hover{
+
+background:#d10000;
+
+}
+
+.share-btn{
+
+background:#2563eb;
+
+}
+
+.share-btn:hover{
+
+background:#1e4db7;
+
+}
+
+/* ===========================
+   CHANNEL CARD
+=========================== */
+
+.channel-card{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:20px 0;
+
+border-bottom:1px solid #333;
+
+}
+
+.channel-left{
+
+display:flex;
+
+align-items:center;
+
+gap:15px;
+
+}
+
+.channel-avatar{
+
+width:60px;
+height:60px;
+
+border-radius:50%;
+
+background:#444;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+font-size:24px;
+
+font-weight:bold;
+
+}
+
+.channel-info h2{
+
+font-size:22px;
+
+}
+
+.channel-info p{
+
+margin-top:6px;
+
+color:#999;
+
+}
+
+.subscribe-btn{
+
+padding:12px 28px;
+
+background:#ff0000;
+
+color:white;
+
+border:none;
+
+border-radius:30px;
+
+cursor:pointer;
+
+font-size:16px;
+
+font-weight:bold;
+
+transition:.3s;
+
+}
+
+.subscribe-btn:hover{
+
+background:#d40000;
+
+}
+
+.subscribed{
+
+background:#3b3b3b;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo" onclick="location.href='index.html'">
+
+🎥 YouTube Clone
+
+</div>
+
+<div class="search-box">
+
+<input
+type="text"
+placeholder="Search videos..."
+id="searchInput"
+>
+
+<button id="searchBtn">
+
+🔍
+
+</button>
+
+</div>
+
+<div class="nav-right">
+
+<button onclick="location.href='upload.html'">
+
+Upload
+
+</button>
+
+<button onclick="location.href='studio.html'">
+
+Studio
+
+</button>
+
+<button onclick="location.href='index.html'">
+
+Home
+
+</button>
+
+</div>
+
+</header>
+
+<div class="main">
+
+<div class="left">
+
+<div class="player">
+
+<video
+id="videoPlayer"
+controls
+autoplay
+controlsList="nodownload"
+>
+
+<source id="videoSource">
+
+</video>
+
+</div>
+
+<h1
+class="video-title"
+id="videoTitle"
+>
+
+Loading Video...
+
+</h1>
+
+<div class="video-stats">
+
+<div
+class="stats-left"
+id="videoStats"
+>
+
+0 Views • Today
+
+</div>
+
+<div class="stats-right">
+
+<button
+class="action-btn like-btn"
+id="likeBtn"
+>
+
+👍 Like
+
+</button>
+
+<button
+class="action-btn share-btn"
+id="shareBtn"
+>
+
+📤 Share
+
+</button>
+
+</div>
+
+</div>
+
+<!-- Continue in Part 2 -->
+ <!-- ===========================
+     CHANNEL SECTION
+=========================== -->
+
+<div class="channel-card">
+
+<div class="channel-left">
+
+<div
+class="channel-avatar"
+id="channelAvatar">
+
+S
+
+</div>
+
+<div class="channel-info">
+
+<h2 id="channelName">
+
+Loading Channel...
+
+</h2>
+
+<p id="subscriberCount">
+
+0 Subscribers
+
+</p>
+
+</div>
+
+</div>
+
+<div class="channel-right">
+
+<button
+id="subscribeBtn"
+class="subscribe-btn">
+
+Subscribe
+
+</button>
+
+</div>
+
+</div>
+
+<!-- ===========================
+     DESCRIPTION
+=========================== -->
+
+<div
+class="description-box">
+
+<h3>
+
+Description
+
+</h3>
+
+<p
+id="videoDescription">
+
+Loading description...
+
+</p>
+
+</div>
+
+<style>
+
+.description-box{
+
+margin-top:20px;
+
+padding:20px;
+
+background:#202020;
+
+border-radius:12px;
+
+line-height:1.8;
+
+}
+
+.description-box h3{
+
+margin-bottom:15px;
+
+font-size:20px;
+
+}
+
+.description-box p{
+
+color:#cccccc;
+
+font-size:15px;
+
+white-space:pre-wrap;
+
+}
+
+.comments-title{
+
+margin-top:35px;
+
+font-size:26px;
+
+font-weight:bold;
+
+}
+
+.comment-form{
+
+margin-top:20px;
+
+display:flex;
+
+flex-direction:column;
+
+gap:15px;
+
+}
+
+.comment-form textarea{
+
+width:100%;
+
+min-height:120px;
+
+padding:15px;
+
+resize:vertical;
+
+background:#181818;
+
+border:1px solid #444;
+
+border-radius:10px;
+
+color:white;
+
+font-size:15px;
+
+outline:none;
+
+}
+
+.comment-form button{
+
+width:180px;
+
+padding:12px;
+
+background:#ff0000;
+
+color:white;
+
+border:none;
+
+border-radius:8px;
+
+cursor:pointer;
+
+font-size:16px;
+
+transition:.3s;
+
+}
+
+.comment-form button:hover{
+
+background:#d40000;
+
+}
+
+.comment-list{
+
+margin-top:30px;
+
+display:flex;
+
+flex-direction:column;
+
+gap:20px;
+
+}
+
+.comment-card{
+
+display:flex;
+
+gap:15px;
+
+background:#202020;
+
+padding:18px;
+
+border-radius:12px;
+
+}
+
+.comment-avatar{
+
+width:50px;
+
+height:50px;
+
+border-radius:50%;
+
+background:#555;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+font-weight:bold;
+
+font-size:20px;
+
+}
+
+.comment-content{
+
+flex:1;
+
+}
+
+.comment-content h4{
+
+margin-bottom:8px;
+
+font-size:17px;
+
+}
+
+.comment-content p{
+
+line-height:1.7;
+
+color:#ddd;
+
+}
+
+.comment-actions{
+
+margin-top:12px;
+
+display:flex;
+
+gap:10px;
+
+}
+
+.comment-actions button{
+
+padding:8px 15px;
+
+border:none;
+
+border-radius:20px;
+
+cursor:pointer;
+
+background:#333;
+
+color:white;
+
+transition:.3s;
+
+}
+
+.comment-actions button:hover{
+
+background:#444;
+
+}
+
+</style>
+
+<!-- ===========================
+     COMMENTS
+=========================== -->
+
+<h2 class="comments-title">
+
+Comments
+
+</h2>
+
+<div class="comment-form">
+
+<textarea
+
+id="commentInput"
+
+placeholder="Add a public comment...">
+
+</textarea>
+
+<button
+id="postComment">
+
+Post Comment
+
+</button>
+
+</div>
+
+<div
+id="commentContainer"
+class="comment-list">
+
+<!-- Comments loaded by watch.js -->
+
+</div>
+
+</div>
+
+<!-- ===========================
+     RIGHT SIDEBAR
+=========================== -->
+
+<div class="right">
+
+<h2 style="margin-bottom:20px;">
+
+Related Videos
+
+</h2>
+
+<div
+id="relatedVideos">
+
+<!-- Related videos -->
+
+</div>
+<!-- ===========================
+     RELATED VIDEOS
+=========================== -->
+
+<style>
+
+.related-card{
+
+display:flex;
+
+gap:12px;
+
+margin-bottom:18px;
+
+cursor:pointer;
+
+transition:.3s;
+
+padding:8px;
+
+border-radius:10px;
+
+}
+
+.related-card:hover{
+
+background:#202020;
+
+}
+
+.related-card img{
+
+width:180px;
+
+height:100px;
+
+border-radius:10px;
+
+object-fit:cover;
+
+}
+
+.related-info{
+
+flex:1;
+
+}
+
+.related-info h4{
+
+font-size:16px;
+
+line-height:1.5;
+
+margin-bottom:8px;
+
+}
+
+.related-info p{
+
+color:#999;
+
+font-size:14px;
+
+margin:3px 0;
+
+}
+
+/* ===========================
+     LOADER
+=========================== */
+
+.loader{
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+padding:50px;
+
+font-size:20px;
+
+color:#ffffff;
+
+}
+
+/* ===========================
+     TOAST
+=========================== */
+
+.toast{
+
+position:fixed;
+
+bottom:30px;
+
+right:30px;
+
+background:#202020;
+
+color:white;
+
+padding:15px 25px;
+
+border-radius:10px;
+
+box-shadow:0 5px 20px rgba(0,0,0,.4);
+
+display:none;
+
+z-index:9999;
+
+animation:fadeIn .4s;
+
+}
+
+@keyframes fadeIn{
+
+from{
+
+opacity:0;
+
+transform:translateY(30px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+/* ===========================
+     RESPONSIVE
+=========================== */
+
+@media(max-width:1000px){
+
+.main{
+
+flex-direction:column;
+
+}
+
+.player video{
+
+height:420px;
+
+}
+
+.right{
+
+width:100%;
+
+}
+
+.related-card img{
+
+width:170px;
+
+height:95px;
+
+}
+
+}
+
+@media(max-width:768px){
+
+header{
+
+padding:0 10px;
+
+}
+
+.search-box{
+
+display:none;
+
+}
+
+.player video{
+
+height:250px;
+
+}
+
+.video-title{
+
+font-size:22px;
+
+}
+
+.video-stats{
+
+flex-direction:column;
+
+align-items:flex-start;
+
+gap:15px;
+
+}
+
+.channel-card{
+
+flex-direction:column;
+
+align-items:flex-start;
+
+gap:20px;
+
+}
+
+.related-card{
+
+flex-direction:column;
+
+}
+
+.related-card img{
+
+width:100%;
+
+height:200px;
+
+}
+
+}
+
+footer{
+
+margin-top:40px;
+
+padding:25px;
+
+text-align:center;
+
+color:#999;
+
+border-top:1px solid #333;
+
+}
+
+</style>
+
+<div class="loader" id="loader">
+
+Loading Video...
+
+</div>
+
+</div>
+
+</div>
+
+<div
+class="toast"
+id="toast">
+
+Success
+
+</div>
+
+<footer>
+
+© 2026 YouTube Clone | Developed by Sanket Nimbalkar
+
+</footer>
+
+<script src="js/watch.js"></script>
+
+</body>
+
+</html>
