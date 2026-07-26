@@ -1,15 +1,21 @@
-{
-  "name": "comment-system",
+ {
+  "name": "youtube-clone",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "description": "Full Stack YouTube Clone using Express, MongoDB and Node.js",
+  "main": "server.js",
   "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "youtube",
+    "express",
+    "mongodb",
+    "nodejs"
+  ],
+  "author": "Sanket Nimbalkar",
+  "license": "ISC",
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",
